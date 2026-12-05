@@ -1,6 +1,6 @@
 public class BuggyExample {
     public static int divide(int a, int b){
-        if (b ==0){
+        if (b == 0){
             return -1; //Should throw an exception, not return -1
         }
 
