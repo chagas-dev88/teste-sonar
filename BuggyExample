@@ -1,7 +1,14 @@
 public class BuggyExample {
-    public int somar(int a, int b) {
-        int variavelNaoUsada = 10; // O SonarCloud vai acusar esse "Code Smell"
-        System.out.println("Somando..."); // Outro alerta comum do Sonar
-        return a + b;
+    public static int divide(int a, int b){
+        if (b ==0){
+            return -1; //Should throw an exception, not return -1
+        }
+
+        return a/b;
+    }
+
+    public static void main(String[] args){
+        int result = divide(10, 0);
+        System.out.println("Result:" + result); //This will crash due to division by zero
     }
 }
